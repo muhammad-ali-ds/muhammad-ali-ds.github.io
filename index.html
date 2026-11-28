@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Ali | Data Science Portfolio</title>
+<meta name="description" content="Portfolio of Muhammad Ali, BS Data Science student at GIKI from Skardu, Gilgit-Baltistan. Data analytics projects in Python and Power BI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #F2F5F7;
+  --surface: #FFFFFF;
+  --ink: #0F1E26;
+  --muted: #4A5B66;
+  --body: #3B4D58;
+  --line: #D5DFE5;
+  --accent: #0B6E8A;
+  --accent-dark: #08536A;
+  --warm: #A8560C;
+  --chip-bg: #E3ECF1;
+  --chip-ink: #1B3A48;
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --text: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+section { scroll-margin-top: 16px; }
+.label {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--warm);
+}
+.h2 { font-size: 36px; line-height: 1.15; font-weight: 700; }
+
+/* Nav */
+.nav { border-bottom: 1px solid var(--line); padding-block: 20px; }
+.nav .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 20px; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; margin: 0; padding: 0; font-size: 15px; font-weight: 500; }
+.nav a { text-decoration: none; }
+
+/* Hero */
+.hero { padding-top: 80px; padding-bottom: 40px; }
+.hero .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+.hero-text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.hero h1 { font-size: clamp(44px, 8vw, 68px); line-height: 1.05; font-weight: 700; text-wrap: balance; }
+.lead { font-size: 20px; line-height: 1.55; color: var(--body); max-width: 600px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; }
+.btn-primary { background: var(--accent); color: #FFFFFF; border: 2px solid var(--accent); }
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #FFFFFF; }
+.btn-outline { color: var(--ink); border: 2px solid var(--ink); }
+.btn-outline:hover { background: var(--ink); color: #FFFFFF; }
+.glance {
+  flex: 1 1 320px; min-width: 0; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 18px;
+}
+.glance dl { margin: 0; display: flex; flex-direction: column; gap: 18px; }
+.glance dt { font-size: 14px; color: var(--muted); }
+.glance dd { margin: 4px 0 0; font-weight: 600; }
+.ridge { padding-bottom: 40px; }
+.ridge svg { display: block; width: 100%; height: 56px; }
+
+/* About */
+.about { padding-top: 56px; padding-bottom: 40px; }
+.about .wrap { display: flex; flex-wrap: wrap; gap: 24px 64px; }
+.about-title { flex: 0 1 280px; min-width: 0; }
+.about-text { flex: 1 1 480px; min-width: 0; max-width: 720px; display: flex; flex-direction: column; gap: 18px; font-size: 18px; color: var(--body); }
+
+/* Projects */
+.projects { padding-top: 56px; padding-bottom: 72px; }
+.projects .wrap { display: flex; flex-direction: column; gap: 36px; }
+.intro { color: var(--muted); max-width: 640px; margin-top: 8px; }
+.cards { display: flex; flex-wrap: wrap; gap: 24px; }
+.card {
+  flex: 1 1 480px; min-width: 0; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 16px;
+}
+.card h3 { font-size: 24px; line-height: 1.25; font-weight: 600; }
+.card p { color: var(--body); }
+.card a.more { font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--chip-bg); color: var(--chip-ink); font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px; }
+
+/* Skills */
+.skills { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 72px; }
+.skills .wrap { display: flex; flex-direction: column; gap: 36px; }
+.skill-groups { display: flex; flex-wrap: wrap; gap: 32px 48px; }
+.skill-group { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.skill-group .chip { font-size: 14px; padding: 5px 14px; }
+
+/* Experience */
+.experience { padding-block: 72px; }
+.experience .wrap { display: flex; flex-direction: column; gap: 36px; }
+.jobs { display: flex; flex-direction: column; gap: 32px; }
+.job { display: flex; flex-wrap: wrap; gap: 8px 48px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+.job:last-child { border-bottom: 0; padding-bottom: 0; }
+.when { flex: 0 0 200px; font-weight: 600; color: var(--muted); }
+.job-body { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.job h3 { font-size: 22px; line-height: 1.3; font-weight: 600; }
+.place { font-size: 14px; color: var(--muted); }
+.job p { color: var(--body); max-width: 720px; }
+
+/* Education */
+.education { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 72px; }
+.education .wrap { display: flex; flex-wrap: wrap; gap: 48px; }
+.edu-col { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+.edu-col.narrow { flex-basis: 360px; }
+.edu h3 { font-size: 20px; line-height: 1.3; font-weight: 600; }
+.edu p { color: var(--body); }
+.edu-item { display: flex; flex-direction: column; gap: 4px; }
+.certs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; color: var(--body); }
+
+/* Contact */
+.contact { padding-top: 72px; padding-bottom: 80px; }
+.contact .wrap { display: flex; flex-direction: column; gap: 24px; }
+.contact .big { font-size: 20px; color: var(--body); max-width: 640px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px 40px; font-weight: 500; }
+
+footer { border-top: 1px solid var(--line); padding-block: 24px 32px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .hero { padding-top: 48px; }
+  .h2 { font-size: 30px; }
+  .card, .glance { padding: 22px; }
+  .when { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">Muhammad Ali</div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="eyebrow">Data science student · Skardu, Gilgit-Baltistan</div>
+      <h1>Muhammad Ali</h1>
+      <p class="lead">I study BS Data Science at GIKI. I clean data, look for patterns in it, and show what I find in dashboards and charts.</p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="#projects">See my projects</a>
+        <a class="btn btn-outline" href="https://github.com/muhammad-ali-ds">GitHub profile</a>
+      </div>
+    </div>
+    <div class="glance">
+      <div class="label">At a glance</div>
+      <dl>
+        <div><dt>Studying</dt><dd>BS Data Science, GIKI (2025 – 2029)</dd></div>
+        <div><dt>Built so far</dt><dd>4 data projects, 2 internships</dd></div>
+        <div><dt>Main tools</dt><dd>Python, SQL (PostgreSQL), Power BI</dd></div>
+        <div><dt>Speaks</dt><dd>Urdu, Shina, Balti, English</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<div class="ridge" aria-hidden="true">
+  <div class="wrap">
+    <svg viewBox="0 0 1240 56" preserveAspectRatio="none">
+      <path d="M0 40 L80 30 L140 38 L220 12 L290 34 L360 22 L430 44 L520 8 L600 36 L700 26 L780 40 L880 16 L960 38 L1060 24 L1160 42 L1240 30" fill="none" stroke="#0B6E8A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-title"><h2 class="h2">About me</h2></div>
+    <div class="about-text">
+      <p>I am Muhammad Ali, from Skardu in Gilgit-Baltistan, and I am studying Data Science at GIKI. My goal is to become a Data Scientist and a Data Engineer.</p>
+      <p>I like using data on real problems. I work with Python, C++ and SQL, and I use my web development skills to make data and tools easier to reach and use. AI and what it can do keep pulling me in, so I keep learning about it.</p>
+      <p>Outside of data and code, I enjoy video editing, where creativity and technology meet. If you are looking for someone who wants to grow and work on useful technology, I would like to hear from you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div>
+      <h2 class="h2">Projects</h2>
+      <p class="intro">Four data projects. The code for each one is on GitHub.</p>
+    </div>
+    <div class="cards">
+
+      <article class="card">
+        <div class="label">Dashboard</div>
+        <h3>Amazon Sales Analytics Hub</h3>
+        <p>A 5-page, dark-themed Power BI dashboard built on about 10,000 Amazon sales transactions from Kaggle. It covers executive KPIs, sales analysis, geographic revenue, customer buying behavior and trends over time, with one global filter panel across every page. DAX measures give year-over-year growth, previous-year sales and a 3-month moving average.</p>
+        <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Data modeling</span></div>
+        <a class="more" href="https://github.com/muhammad-ali-ds/Amazon-Sales-Analytics-PowerBI">View on GitHub</a>
+      </article>
+
+      <article class="card">
+        <div class="label">Machine learning · Oasis Infobyte</div>
+        <h3>Customer Segmentation</h3>
+        <p>Groups customers by how they buy, using RFM analysis and K-Means clustering. The Elbow Method sets the number of clusters, and charts of each segment show what separates them and what each group means for the business.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Scikit-learn</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Jupyter</span></div>
+        <a class="more" href="https://github.com/muhammad-ali-ds/OIBSIP/tree/main/DataAnalytics-L1-CustomerSegmentation">View on GitHub</a>
+      </article>
+
+      <article class="card">
+        <div class="label">Data preparation · Oasis Infobyte</div>
+        <h3>Data Cleaning</h3>
+        <p>Takes a messy dataset and gets it ready for analysis. Missing values, duplicate records, inconsistent entries and wrong data types are fixed, and outliers are detected. The project ends with a data quality report and a clean dataset.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Jupyter</span></div>
+        <a class="more" href="https://github.com/muhammad-ali-ds/OIBSIP/tree/main/DataAnalytics-L1-DataCleaning">View on GitHub</a>
+      </article>
+
+      <article class="card">
+        <div class="label">Exploratory analysis · Oasis Infobyte</div>
+        <h3>Retail Sales EDA</h3>
+        <p>Explores retail sales data to find sales trends and patterns in customer behavior, then turns the numbers into charts that point to business insights.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div>
+        <a class="more" href="https://github.com/muhammad-ali-ds/OIBSIP/tree/main/DataAnalytics-L1-EDARetailSales">View on GitHub</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="wrap">
+    <h2 class="h2">Skills</h2>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <div class="label">Programming</div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">C++</span></div>
+      </div>
+      <div class="skill-group">
+        <div class="label">Data analysis</div>
+        <div class="chips"><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Scikit-learn</span><span class="chip">PostgreSQL</span><span class="chip">Spreadsheets</span></div>
+      </div>
+      <div class="skill-group">
+        <div class="label">Visualization</div>
+        <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div>
+      </div>
+      <div class="skill-group">
+        <div class="label">Web and media</div>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Bootstrap</span><span class="chip">GitHub Pages</span><span class="chip">Video editing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="wrap">
+    <h2 class="h2">Experience</h2>
+    <div class="jobs">
+      <div class="job">
+        <div class="when">July 2026</div>
+        <div class="job-body">
+          <h3>Data Analytics Intern, Oasis Infobyte</h3>
+          <p>Finished the data analytics internship and received an appreciation certificate. Work included customer segmentation, data cleaning and exploratory analysis of retail sales.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">August 2023 – present</div>
+        <div class="job-body">
+          <h3>Member, Feel and Support Organization</h3>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">April – June 2023</div>
+        <div class="job-body">
+          <h3>Frontend Developer, Dream Stream Tech</h3>
+          <div class="place">Software Techno Park, Skardu</div>
+          <p>Worked as a student web developer for three months. Built responsive websites and personal portfolios with HTML, CSS and JavaScript, used Bootstrap for faster interface work, and hosted projects on GitHub Pages.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="education edu" id="education">
+  <div class="wrap">
+    <div class="edu-col">
+      <h2 class="h2">Education</h2>
+      <div class="edu-item">
+        <h3>Ghulam Ishaq Khan Institute of Engineering Sciences and Technology</h3>
+        <p>BS Data Science, 2025 – 2029 · CGPA 3.09 so far</p>
+      </div>
+      <div class="edu-item">
+        <h3>Akhuwat College Kasur</h3>
+        <p>Intermediate, Computer Science</p>
+      </div>
+      <div class="edu-item">
+        <h3>Uswa Public School and College, Skardu</h3>
+        <p>Matriculation, Computer Science</p>
+      </div>
+    </div>
+    <div class="edu-col narrow">
+      <h2 class="h2">Certifications</h2>
+      <ul class="certs">
+        <li>Appreciation Certificate, Data Analytics Internship</li>
+        <li>PostgreSQL</li>
+        <li>Basics of Python</li>
+        <li>Foundations: Data, Data Everywhere</li>
+        <li>C++ Basics: Selection and Iteration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="h2">Get in touch</h2>
+    <p class="big">I am looking for data analytics internships where I can keep learning and work on real data.</p>
+    <div class="links">
+      <span>Email: muhmmadaleh@gmail.com</span>
+      <a href="https://www.linkedin.com/in/muhammadali-175691383">LinkedIn</a>
+      <a href="https://github.com/muhammad-ali-ds">GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Muhammad Ali · Skardu, Gilgit-Baltistan</div>
+</footer>
+
+</body>
+</html>
